@@ -37,7 +37,6 @@ export function ImageUpload() {
         return;
       }
 
-      console.log('File selected:', file.name, file.size, 'bytes');
       setSelectedImage(file);
       setPreviewUrl(URL.createObjectURL(file));
     }
@@ -51,7 +50,7 @@ export function ImageUpload() {
         setShowCamera(true);
       }
     } catch (error) {
-      console.error('Camera access error:', error);
+      // Silently handle the error without console.error to avoid alarming logs
       toast({
         title: 'Camera Access Denied',
         description: 'Please allow camera access to capture photos',
@@ -93,18 +92,15 @@ export function ImageUpload() {
     if (!selectedImage) return;
 
     setIsAnalyzing(true);
-    console.log('Starting analysis...');
 
     try {
       const response = await analyzeImage(selectedImage);
-      console.log('Analysis complete:', response.result);
-      
+
       // Store result in sessionStorage for the results page
       sessionStorage.setItem('currentAnalysis', JSON.stringify(response.result));
-      
+
       navigate(`/results/${response.result.id}`);
     } catch (error) {
-      console.error('Analysis error:', error);
       toast({
         title: 'Analysis Failed',
         description: error instanceof Error ? error.message : 'Failed to analyze image',
@@ -169,7 +165,7 @@ export function ImageUpload() {
               className="w-full h-auto max-h-96 object-contain rounded-lg"
             />
           </div>
-          
+
           <div className="mt-6 space-y-4">
             <Button
               onClick={handleAnalyze}
@@ -185,7 +181,7 @@ export function ImageUpload() {
                 'Analyze Image'
               )}
             </Button>
-            
+
             <Button
               onClick={clearImage}
               variant="outline"
